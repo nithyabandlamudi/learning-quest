@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning Quest</title>
+  <meta name="description" content="Nithya's 8-week fresher training, tracked as a quest.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow" id="eyebrow"></p>
+        <h1><span id="hero-name"></span>'s <span class="grad">Learning Quest</span></h1>
+        <p class="hero-sub" id="hero-sub"></p>
+        <div class="rank">
+          <span class="rank-badge" id="rank-badge"></span>
+          <div class="rank-meta">
+            <div class="rank-line"><b id="rank-name"></b><span id="xp-text"></span></div>
+            <div class="xp-bar"><span id="xp-fill"></span></div>
+            <div class="rank-next" id="rank-next"></div>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button type="button" id="btn-update" class="btn btn-primary">📋 Copy status update</button>
+          <button type="button" id="btn-export" class="btn">⬇ Export</button>
+          <label class="btn" for="file-import">⬆ Import</label>
+          <input type="file" id="file-import" accept="application/json" hidden>
+        </div>
+      </div>
+      <div class="ring-box">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff6b9d"/>
+              <stop offset="50%" stop-color="#a66bff"/>
+              <stop offset="100%" stop-color="#4fc3ff"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="50" class="ring-track"/>
+          <circle cx="60" cy="60" r="50" class="ring-fill" id="ring-fill"/>
+        </svg>
+        <div class="ring-label">
+          <div class="ring-pct" id="ring-pct">0%</div>
+          <div class="ring-sub" id="ring-sub"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="cards-3">
+      <div class="card glow-pink" id="card-next"></div>
+      <div class="card glow-violet" id="card-attention"></div>
+      <div class="card glow-blue">
+        <h2 class="card-title">🧭 Tracks</h2>
+        <div id="tracks"></div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Filters">
+      <div class="search">
+        <span aria-hidden="true">🔎</span>
+        <input type="search" id="f-search" placeholder="Search quests…" aria-label="Search">
+      </div>
+      <div class="seg" id="f-status" role="group" aria-label="Filter by status"></div>
+      <div class="chips" id="f-tracks" role="group" aria-label="Filter by track"></div>
+    </section>
+
+    <section class="weeks" id="weeks" aria-label="Weekly plan"></section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>💾 Saved in this browser. Export to back it up. Tip: click a status pill to change it, click a quest to open it.</span>
+    <button type="button" id="btn-reset" class="link-btn">Reset all progress</button>
+  </footer>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
