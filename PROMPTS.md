@@ -33,7 +33,33 @@ How this app was built with Claude Code (Claude desktop app, Code tab), Thu 3 De
 - Added click-to-cycle status pills, expandable quest cards, confetti on Done, colored track filter chips, and "jump to item" from the summary cards.
 - Tested at laptop width, phone width and in dark mode. Fixed 3 issues found in testing: the ribbon overlapped the score, the entrance animation replayed on every click, and the task text showed twice when a quest was opened.
 
-## 4. Next prompts
+## 4. Professional fonts
+
+> change the name to Nithya's Learning Quest, and then change the font, make it professional yet interactive, not like a kids learning dashboard
+
+**Result:** switched to Plus Jakarta Sans (headings), Inter (body) and JetBrains Mono (IDs and numbers), and lighter font weights.
+
+## 5. Multi-user with logins
+
+> this dashboard is for my data right, I need you to build a website where you have the data of three users that are in the pdf I've sent and set up a login for those three users to check and update their progress, and additionally set login for the leads where when they login they should be able to see the data track of the users that are under their guidance
+
+**Claude asked two questions first:**
+- Where should logins and data live? → *Demo mode now, real backend later*, so it's ready for the Friday demo.
+- What can leads do? → *View + comment*: leads comment and sign off, but can't change a fresher's status.
+
+**What Claude did:**
+- Added all 3 freshers from the PDF (Nithya, Akansha, Abhinav) with their own schedules (Abhinav's is 7 weeks), and the 2 leads (Rithvik → Nithya + Akansha, Ram → Abhinav). Picked up the RA-02 "started" status from the PDF.
+- Split the code into `data.js` (who and what), `store.js` (data layer: the only file to change for a real backend) and `app.js` (screens).
+- Built the login page (form + demo quick sign-in), the fresher board, and a lead team page with cards for each fresher, "Needs your attention", recent comments, comments on every item and sign-off.
+- Tested every role in the browser: wrong password rejected; a fresher marks Done and comments; the lead sees it waiting for sign-off, jumps to it, signs off and replies; the fresher sees the sign-off; Ram only sees Abhinav. Fixed 2 layout issues found while testing.
+
+## 6. Save locally and push to GitHub
+
+> yea I want the files to be saved in my device also, everything looks good, need to deploy and push to github
+
+**What Claude did:** moved the project into a folder on my laptop, found that the GitHub repo already had an earlier version, and committed the multi-user version on top of it (a normal push with no force-push, so the history is kept). Added a `.gitignore` so the Amplify zip and local tool settings stay out of the repo.
+
+## 7. Next prompts
 
 *(Add each new prompt here as you go: deploying, adding login, making the deck.)*
 

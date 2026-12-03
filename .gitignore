@@ -1,0 +1,6 @@
+# Build output for the Amplify "Deploy without Git" upload — regenerate instead of committing
+*.zip
+
+# Local editor / tool settings
+.claude/
+.vscode/
